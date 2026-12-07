@@ -1,0 +1,62 @@
+{
+  "name": "secure-browser",
+  "version": "1.0.0",
+  "description": "Chromium-based secure proxy browser with country-based proxy selection and multi-tab browsing",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win && node installer/patch-icon.js",
+    "dist:setup": "electron-builder --win dir && node installer/patch-icon.js && node installer/build-installer.js"
+  },
+  "keywords": [
+    "electron",
+    "browser",
+    "proxy",
+    "vpn",
+    "security"
+  ],
+  "author": "Caron Yang",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.0",
+    "rcedit": "^5.0.2"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cheerio": "^1.0.0-rc.12"
+  },
+  "build": {
+    "appId": "com.secure.browser",
+    "productName": "Secure Browser",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!**/test-*",
+      "!dist/**",
+      "!build/**",
+      "!logos/**",
+      "!docs/**",
+      "!installer/**"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}.${ext}"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caronyang/secure-browser.git"
+  },
+  "homepage": "https://github.com/caronyang/secure-browser#readme",
+  "bugs": {
+    "url": "https://github.com/caronyang/secure-browser/issues"
+  }
+}
