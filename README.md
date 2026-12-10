@@ -23,6 +23,7 @@
 - **Per-tab connection indicator** — every tab shows a dot: **green = loaded through the proxy**, **gray = direct**. Hover a tab to see the exact node.
 - **Multi-tab browsing** — new tab, close (including middle-click), switch; each tab keeps its own page, history and navigation state.
 - **Right-click menu** — on a link: *Open link in new tab*, *Copy link address*. On the page: back / forward / reload / copy selection.
+- **Third-party sign-in** — “Sign in with Google” and similar OAuth buttons open a real popup window (with the opener chain intact), so Google / Apple / Microsoft sign-in works. Plain `target="_blank"` links still open as tabs.
 - **Automatic failover** — if a node dies, the browser re-tests candidates and switches to the fastest working one, then retries the page.
 - **Remembers working nodes** — recently verified nodes are retested first on the next launch, so usable results appear in seconds.
 - **Understands blocked sites** — when a site blocks the proxy IP (for example Google’s “unusual traffic” page), an explanation panel offers **switch node & retry**, **open without proxy**, or **use Bing** instead of leaving a blank page.
@@ -43,8 +44,8 @@
 
 **Windows 10 / 11 (x64)**
 
-1. **Installer (recommended)** — download `SecureBrowser-Setup-1.0.0.exe`, run it, and follow the wizard. It installs per-user (no administrator required) and creates Start-menu and optional desktop shortcuts.
-2. **Portable** — download `Secure Browser-1.0.0.exe` and run it directly. No installation needed.
+1. **Installer (recommended)** — download `SecureBrowser-Setup-1.0.1.exe`, run it, and follow the wizard. It installs per-user (no administrator required) and creates Start-menu and optional desktop shortcuts.
+2. **Portable** — download `Secure Browser-1.0.1.exe` and run it directly. No installation needed.
 
 > The build is not code-signed, so Windows SmartScreen may show a warning. Choose *More info → Run anyway* if you downloaded it from the official release page.
 
@@ -94,6 +95,7 @@ For real privacy and stability, use a proper VPN client (for example Proton VPN,
 - **每個分頁的線路標示** — 分頁上的圓點：**綠色＝經代理載入**、**灰色＝直連**；滑鼠移到分頁可看節點 IP:port。
 - **多分頁** — 新增、關閉（含中鍵）、切換；每個分頁各自保留頁面、歷史與導航狀態。
 - **右鍵選單** — 連結上：*在新分頁開啟連結*、*複製連結網址*；頁面上：上一頁 / 下一頁 / 重新載入 / 複製選取文字。
+- **第三方登入** — 「使用 Google 登入」等 OAuth 按鈕會開啟真正的彈出視窗（保留 opener 鏈），Google / Apple / Microsoft 登入可正常完成；一般 `target="_blank"` 連結仍開啟為分頁。
 - **自動降級** — 節點失效時，自動重測候選並切換到當下最快的可用節點，再重試頁面。
 - **記住可用節點** — 下次啟動優先複測上次可用的節點，通常幾秒內就有結果。
 - **看得懂被封鎖的網站** — 例如 Google 的「異常流量」頁，會顯示說明層並提供 **換節點重試 / 直連開啟 / 改用 Bing**，而不是留下一片空白。
@@ -114,8 +116,8 @@ For real privacy and stability, use a proper VPN client (for example Proton VPN,
 
 **Windows 10 / 11 (x64)**
 
-1. **安裝檔（建議）** — 下載 `SecureBrowser-Setup-1.0.0.exe` 執行安裝精靈。採「每位使用者」安裝，不需要系統管理員權限，會建立開始功能表與（選用）桌面捷徑。
-2. **免安裝版** — 下載 `Secure Browser-1.0.0.exe` 直接執行。
+1. **安裝檔（建議）** — 下載 `SecureBrowser-Setup-1.0.1.exe` 執行安裝精靈。採「每位使用者」安裝，不需要系統管理員權限，會建立開始功能表與（選用）桌面捷徑。
+2. **免安裝版** — 下載 `Secure Browser-1.0.1.exe` 直接執行。
 
 > 目前未做程式碼簽章，Windows SmartScreen 可能提示。若你是從官方 Release 頁面下載，選擇「更多資訊 → 仍要執行」即可。
 

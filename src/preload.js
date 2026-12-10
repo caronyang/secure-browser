@@ -41,5 +41,10 @@ contextBridge.exposeInMainWorld('secureBrowser', {
   },
   onListReady: (callback) => {
     ipcRenderer.on('list-ready', (_event, proxies) => callback(proxies));
+  },
+
+  // 主进程请求在分页栏开启网址（target=_blank 链接）
+  onOpenTabRequest: (callback) => {
+    ipcRenderer.on('open-tab-request', (_event, url) => callback(url));
   }
 });

@@ -96,6 +96,8 @@ function createTab(url, opts = {}) {
   const wv = document.createElement('webview');
   wv.setAttribute('partition', 'persist:browser');
   wv.setAttribute('src', 'about:blank');
+  // 第三方登入需要弹出窗口
+  wv.setAttribute('allowpopups', '');
   view.appendChild(wv);
   webviewHost.appendChild(view);
 
@@ -1301,6 +1303,13 @@ function setupEventListeners() {
       if (tab) navigateTab(tab, urlInput.value);
     }
   });
+
+  // 主进程拦截到普通 target=_blank 链接时，在分页栏开启
+  if (window.secureBrowser.onOpenTabRequest) {
+    window.secureBrowser.onOpenTabRequest((url) => {
+      if (url) createTab(url, { activate: true });
+    });
+  }
 
   // 新建分页
   const newTabBtn = document.getElementById('newTabBtn');

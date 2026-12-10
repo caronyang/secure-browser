@@ -6,6 +6,10 @@ const { COUNTRY_CODES, getCountryInfo } = require('./country-codes');
 // 网页加载提速：并行分块下载（慢代理下多资源/大文件页面收益明显）
 app.commandLine.appendSwitch('enable-features', 'ParallelDownloading');
 
+// 使用纯 Chrome UA：第三方登入（Google 等）会拒绝含 Electron 字样的嵌入浏览器
+const CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+app.userAgentFallback = CHROME_UA;
+
 let mainWindow = null;
 let proxyManager = null;
 
@@ -53,6 +57,40 @@ async function createWindow() {
   });
 }
 
+// 第三方登入（OAuth）会用到弹出窗口：
+// - 弹窗（window.open）→ 允许，作为本窗口的子窗口，保留 opener 才能完成登入回传
+// - 一般 target=_blank 链接 → 交给分页栏在新分页开启
+function setupPopupHandling() {
+  app.on('web-contents-created', (_event, contents) => {
+    const type = contents.getType();
+    if (type !== 'webview') return;
+
+    contents.setWindowOpenHandler((details) => {
+      const isPopup = details.disposition === 'new-window' || !!details.features || !!details.frameName;
+      if (isPopup) {
+        return {
+          action: 'allow',
+          overrideBrowserWindowOptions: {
+            parent: mainWindow && !mainWindow.isDestroyed() ? mainWindow : undefined,
+            width: 520,
+            height: 680,
+            autoHideMenuBar: true,
+            webPreferences: {
+              nodeIntegration: false,
+              contextIsolation: true,
+              sandbox: true,
+              partition: 'persist:browser'
+            }
+          }
+        };
+      }
+      // 普通新窗口链接：在我们的分页栏打开
+      sendToRenderer('open-tab-request', details.url);
+      return { action: 'deny' };
+    });
+  });
+}
+
 app.whenReady().then(async () => {
   // 【重要修复】使用正确的 Electron Session 对象（而不是 session 模块本身）
   // session.fromPartition('persist:browser') 返回真正的 Session 对象
@@ -73,7 +111,10 @@ app.whenReady().then(async () => {
   
   // IPC 通信处理
   setupIPC();
-  
+
+  // 允许第三方登入弹窗
+  setupPopupHandling();
+
   // 创建主窗口
   await createWindow();
 });

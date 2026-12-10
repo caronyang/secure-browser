@@ -2,7 +2,7 @@
 ; 由 `npm run dist:setup` 调用（先 electron-builder --win dir，再编译本脚本）
 
 #define MyAppName "Secure Browser"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "Secure Browser"
 #define MyAppExeName "Secure Browser.exe"
 #define MyAppId "{{8F3B6E6A-2B1A-4C55-9E77-6C2E4D8A1F90}"
@@ -33,7 +33,7 @@ SetupLogging=yes
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
-Name: "chinesetrad"; MessagesFile: "compiler:Languages\ChineseTrad.isl"
+Name: "chinesetrad"; MessagesFile: "ChineseTrad.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
